@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的个人主页</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        :root {
+            --bg: #f4f7fa;
+            --card-bg: #ffffff;
+            --text: #2c3e50;
+            --text-light: #666;
+            --primary: #3498db;
+            --border: #e8edf2;
+        }
+        [data-theme="dark"] {
+            --bg: #1a202c;
+            --card-bg: #2d3748;
+            --text: #e2e8f0;
+            --text-light: #a0aec0;
+            --border: #4a5568;
+        }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            padding: 30px 16px;
+            transition: 0.3s all ease;
+        }
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            border: 1px solid var(--border);
+            margin-bottom: 24px;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--primary);
+        }
+        .theme-btn {
+            padding: 6px 14px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text);
+            cursor: pointer;
+        }
+        h1 {
+            font-size: 28px;
+            margin-top: 16px;
+        }
+        .subtitle {
+            color: var(--text-light);
+            margin: 8px 0 16px;
+        }
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin: 24px 0 12px;
+            border-left: 4px solid var(--primary);
+            padding-left: 10px;
+        }
+        p {
+            line-height: 1.7;
+            color: var(--text-light);
+        }
+        .links a {
+            display: inline-block;
+            margin: 6px 10px 6px 0;
+            color: var(--primary);
+            text-decoration: none;
+        }
+        .links a:hover {
+            text-decoration: underline;
+        }
+        .tag {
+            display: inline-block;
+            padding: 4px 12px;
+            background: rgba(52,152,219,0.1);
+            color: var(--primary);
+            border-radius: 999px;
+            margin: 4px 6px 4px 0;
+            font-size: 14px;
+        }
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: var(--text-light);
+            font-size: 14px;
+        }
+        @media (max-width: 500px) {
+            .header {
+                flex-direction: column;
+                gap:16px;
+            }
+            .avatar {
+                width: 90px;
+                height:90px;
+            }
+            .card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="header">
+                <img class="avatar" src="https://picsum.photos/id/1005/300/300" alt="头像">
+                <button class="theme-btn" id="toggleTheme">切换深色模式</button>
+            </div>
+            <h1>ztaoyl</h1>
+            <div class="subtitle">✨ 编程小白 / 热爱学习</div>
+
+            <div class="section-title">👋 关于我</div>
+            <p>
+我是一名正在学习编程的新手，正在学习 Git、GitHub、前端相关知识。
+喜欢折腾小项目，乐于记录学习过程。
+            </p>
+
+            <div class="section-title">🛠️ 正在学习</div>
+            <div>
+                <span class="tag">HTML</span>
+                <span class="tag">CSS</span>
+                <span class="tag">Git / GitHub</span>
+                <span class="tag">JavaScript</span>
+            </div>
+
+            <div class="section-title">🔗 联系方式</div>
+            <div class="links">
+                <a href="https://github.com/你的github用户名" target="_blank">GitHub</a>
+                <a href="mailto:你的邮箱@xxx.com">邮箱</a>
+                <!-- 可以加掘金、B站等链接，不需要就删掉 -->
+            </div>
+
+            <div class="section-title">📂 我的项目</div>
+            <div class="links">
+                <!-- <a href="这里填你的仓库地址" target="_blank">项目1 - 描述</a>
+                <a href="这里填你的仓库地址" target="_blank">项目2 - 描述</a> -->
+            </div>
+        </div>
+        <footer>
+            Powered by GitHub Pages | 最后更新：2026
+        </footer>
+    </div>
+
+<script>
+const btn = document.getElementById('toggleTheme');
+btn.onclick = ()=>{
+    const html = document.documentElement;
+    if(html.getAttribute('data-theme') === 'dark'){
+        html.removeAttribute('data-theme');
+    }else{
+        html.setAttribute('data-theme','dark');
+    }
+}
+</script>
+</body>
+</html>
